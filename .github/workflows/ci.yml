@@ -44,7 +44,11 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v5
       - name: Cache Local Maven Repository
@@ -63,11 +67,13 @@ jobs:
         run: ./mvnw spotless:check
 
   test:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.os }}
     strategy:
+      fail-fast: false
       matrix:
         java: [ 8, 11, 17, 21, 25 ]
         distribution: [ 'temurin' ]
+        os: [ubuntu-24.04, ubuntu-latest, windows-latest, macos-latest]
       fail-fast: false
       max-parallel: 5
 
