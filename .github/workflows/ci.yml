@@ -70,12 +70,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
+      max-parallel: 5
       matrix:
         java: [ 8, 11, 17, 21, 25 ]
         distribution: [ 'temurin' ]
-        os: [ubuntu-24.04, ubuntu-latest, windows-latest, macos-latest]
-      fail-fast: false
-      max-parallel: 5
+        os: [ubuntu-latest, windows-latest, macos-latest]
 
     name: Test JDK ${{ matrix.java }}
     steps:
